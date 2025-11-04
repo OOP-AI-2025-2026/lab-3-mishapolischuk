@@ -2,8 +2,8 @@ package org.example.task2;
 
 public class Order {
 
-    public long id;
-    public String customer;
+    private final long id;
+    private final String customer;
 
     public Order(long id, String customer) {
         this.id = id;
@@ -11,30 +11,21 @@ public class Order {
     }
 
     public String formOrderBill(Cart cart) {
-
         StringBuilder builder = new StringBuilder();
         builder.append("Order number ").append(id).append(" for customer ").append(customer);
         builder.append("\n------------------\n");
 
-        double sum = 0.0;
+        Item[] items = cart.getItems();
 
-        for (int i = 0; i < cart.index; i++) {
-
-            sum += cart.contents[i].price;
-
-            builder.append("Item id: ");
-            builder.append(cart.contents[i].id);
-            builder.append(" name: ");
-            builder.append(cart.contents[i].name);
-            builder.append(" price: ");
-            builder.append(cart.contents[i].price);
+        for (Item item : items) {
+            builder.append("Item id: ").append(item.getId());
+            builder.append(" name: ").append(item.getName());
+            builder.append(" price: ").append(item.getPrice());
             builder.append("\n");
         }
 
         builder.append("------------------\n");
-        builder.append("Total sum: ");
-        builder.append(sum);
-
+        builder.append("Total sum: ").append(cart.getTotalPrice());
 
         return builder.toString();
     }
